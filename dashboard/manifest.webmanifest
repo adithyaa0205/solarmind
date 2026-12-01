@@ -1,0 +1,12 @@
+{
+  "name": "SolarMind AI Dashboard",
+  "short_name": "SolarMind",
+  "description": "Smart energy manager dashboard for a solar prototype (SDG 7)",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070d12",
+  "theme_color": "#070d12",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

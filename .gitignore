@@ -1,0 +1,22 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Vercel
+.vercel/
+
+# Python (AI service, later)
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Secrets and logs (never commit Wi-Fi passwords or broker credentials)
+.env
+secrets.h
+*.log
+
+# Node (if you add tooling later)
+node_modules/
