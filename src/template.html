@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolarMind AI - Smart Energy Manager</title>
+<meta name="description" content="SolarMind AI: ESP32 + INA219 + relay energy manager.">
+<meta name="theme-color" content="#06100c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*CSS*/
+</style>
+</head>
+<body>
+  <div class="panel-art" id="panelArt" aria-hidden="true">
+    <div class="solar3d"><div class="solar-cells"></div><div class="solar-pulse"></div><div class="solar-shine"></div></div>
+    <div class="rays"></div><div class="panel-glow"></div>
+  </div>
+
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="shell">
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="shell">
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top"><span class="gicon sm" data-tone="solar" data-icon="bolt"></span><b>SolarMind</b><i>AI</i></a>
+    <nav class="nav glass" aria-label="Sections">
+      <a href="#top" class="active">Home</a><a href="#purpose">Purpose</a><a href="#dash">Dashboard</a><a href="#flow">Power flow</a><a href="#control">Control</a><a href="#insights">Insights</a>
+    </nav>
+    <div class="chips"><span class="pill glass"><span class="dot"></span><span id="source">SIMULATED</span></span></div>
+  </header>
+
+  <!-- ============ SLIDE 1: HERO ============ -->
+  <section class="slide hero-slide" id="top">
+    <div class="lp-row">
+      <div class="lp-in" data-reveal>
+        <span class="kicker"><span class="gicon xs" data-tone="solar" data-icon="leaf"></span>SDG 7 &middot; Affordable and clean energy</span>
+        <h1>Welcome in,<br><span class="accent">SolarMind.</span></h1>
+        <p class="lp-lead">Solar power is precious and it does not last forever. SolarMind watches every watt in real time and decides what stays on, so the things that matter never go dark.</p>
+        <div class="quotes" id="quotes" aria-live="polite">
+          <blockquote class="q on">&ldquo;Every watt saved is a watt that keeps the lights on.&rdquo;</blockquote>
+          <blockquote class="q">&ldquo;Clean energy is only useful if it is used wisely.&rdquo;</blockquote>
+          <blockquote class="q">&ldquo;Protect what is critical. Switch off what can wait.&rdquo;</blockquote>
+        </div>
+        <div class="cta"><a class="btn primary" href="#dash">Open live dashboard</a><a class="btn" href="#purpose">Our purpose</a></div>
+      </div>
+      <aside class="lp-side">
+        <div class="card ringcard" data-reveal>
+          <header class="ch"><h3>Budget used</h3><span class="arrow" data-icon="gauge"></span></header>
+          <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="val" id="ring_budget" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+            <div class="ring-in"><b><span id="g_budget">0</span>%</b><small id="g_budget_s">0 of 4 W</small></div></div>
+        </div>
+        <div class="stat4" data-reveal>
+          <div class="card"><small>Available</small><b><span id="h_avail">4.0</span><u>W</u></b></div>
+          <div class="card"><small>Load now</small><b><span id="h_load">0.00</span><u>W</u></b></div>
+          <div class="card"><small>Fan</small><b id="h_fan">ON</b></div>
+          <div class="card"><small>Presence</small><b id="h_pres">NEAR</b></div>
+        </div>
+        <div class="cap" id="panelCap">Available 4.0 W</div>
+      </aside>
+    </div>
+    <a class="scrollhint" href="#purpose" aria-label="Next slide">Scroll<i></i></a>
+  </section>
+
+  <!-- ============ SLIDE 2: PURPOSE ============ -->
+  <section class="slide purpose-slide" id="purpose">
+    <div class="p-head" data-reveal>
+      <span class="kicker"><span class="gicon xs" data-tone="good" data-icon="spark"></span>Our purpose</span>
+      <h2>Make every watt of clean energy count.</h2>
+      <p class="lp-lead">In a small solar system the energy is limited. If everything runs all the time, the important things fail first. SolarMind gives every load a priority and keeps the critical ones alive.</p>
+    </div>
+    <div class="purpose">
+      <article class="card" data-reveal><span class="gicon" data-tone="crit" data-icon="shield"></span><h3>Protect what matters</h3><p>The critical and essential loads stay powered, always.</p></article>
+      <article class="card" data-reveal><span class="gicon" data-tone="violet" data-icon="chip"></span><h3>Decide in real time</h3><p>INA219 measures power, the PIR checks for people, the ESP32 decides, and you can switch and dim every appliance from here.</p></article>
+      <article class="card" data-reveal><span class="gicon" data-tone="good" data-icon="leaf"></span><h3>Waste less, emit less</h3><p>Energy and CO2 saved are counted live on this dashboard.</p></article>
+    </div>
+    <div class="steps" data-reveal>
+      <div class="step"><span class="gicon sm" data-tone="violet" data-icon="gauge"></span><b>1 Sense</b><small>INA219 + PIR</small></div><i class="arr"></i>
+      <div class="step"><span class="gicon sm" data-tone="solar" data-icon="chip"></span><b>2 Decide</b><small>ESP32 rules</small></div><i class="arr"></i>
+      <div class="step"><span class="gicon sm" data-tone="good" data-icon="relay"></span><b>3 Act</b><small>relay + PWM dimming</small></div><i class="arr"></i>
+      <div class="step"><span class="gicon sm" data-tone="warn" data-icon="chart"></span><b>4 Show</b><small>this dashboard</small></div>
+    </div>
+    <div class="tiers" data-reveal><span class="tag crit">critical</span> never switched &nbsp;&middot;&nbsp; <span class="tag ess">essential</span> never switched &nbsp;&middot;&nbsp; <span class="tag non">non-essential</span> off when energy is short or nobody is near</div>
+    <a class="scrollhint" href="#dash" aria-label="Next slide">Dashboard<i></i></a>
+  </section>
+
+  <!-- ============ THE REST: DASHBOARD ============ -->
+  <section class="dash-head" id="dash"><h2 data-reveal><span class="gicon sm" data-tone="solar" data-icon="layers"></span>Live dashboard</h2></section>
+  <main class="bento">
+    <article class="card status" data-reveal>
+      <header class="ch"><h3>System status</h3><span class="arrow" data-icon="sliders"></span></header>
+      <div class="st-row"><span class="badge" id="scenario">BALANCED</span><span class="sub">Mode <b id="mode">AUTO</b> &middot; INA219 <b id="sensor">OK</b></span></div>
+      <div class="seg glass" role="group" aria-label="Mode"><button type="button" data-mode="AUTO" aria-pressed="true">AUTO</button><button type="button" data-mode="MANUAL" aria-pressed="false">MANUAL</button></div>
+    </article>
+    <article class="card why" data-reveal>
+      <header class="ch"><h3>Why did it decide that?</h3><span class="arrow" data-icon="spark"></span></header>
+      <p id="why" class="whytext">Starting...</p>
+    </article>
+    <article class="card kpi" id="live" data-reveal>
+      <header class="ch"><h3>Voltage</h3><span class="statechip ok" id="k_v_chip">OK</span></header>
+      <div class="num"><span id="k_v">12.00</span><u>V</u></div><p class="sub">Safe <span id="k_v_range">10.5 to 13.5 V</span></p>
+    </article>
+    <article class="card kpi" data-reveal>
+      <header class="ch"><h3>Current</h3><span class="statechip ok">LIMIT <span id="k_i_lim">0.8 A</span></span></header>
+      <div class="num"><span id="k_i">0.000</span><u>A</u></div><p class="sub">Shared 12 V line</p>
+    </article>
+    <article class="card kpi" data-reveal>
+      <header class="ch"><h3>Power</h3><span class="statechip ok">V x I</span></header>
+      <div class="num"><span id="k_p">0.00</span><u>W</u></div><p class="sub">Energy <b id="k_e">0 mWh</b></p>
+    </article>
+    <article class="card kpi" data-reveal>
+      <header class="ch"><h3>Presence (PIR)</h3><span class="statechip ok" id="pres_chip">DETECTED</span></header>
+      <div class="num txt"><span id="pres_state">Person near</span></div><p class="sub">No motion for <b id="pres_idle">0</b> s &middot; hold <b id="pres_hold">20</b> s</p>
+    </article>
+    <article class="card flow" id="flow" data-reveal>
+      <header class="ch"><h3>Power flow</h3><span class="arrow" data-icon="layers"></span></header>
+      <div class="pflow">
+        <div class="node pf-adapter"><span class="gicon" data-tone="warn" data-icon="plug"></span><b>12 V adapter</b><span id="f_adapter">12.00 V</span><small>power source</small></div>
+        <div class="conn c1" id="c1"></div>
+        <div class="node pf-ina"><span class="gicon" data-tone="violet" data-icon="chip"></span><b>INA219</b><span id="f_ina">0 W</span><small id="f_ina_s">0 A</small></div>
+        <div class="conn c2" id="c2"></div>
+        <div class="node pf-leds"><span class="gicon" data-tone="crit" data-icon="shield"></span><b>LED 1 + LED 2</b><span class="two"><em>Critical <i id="f_lc">0 W</i></em><em>Essential <i id="f_le">0 W</i></em></span><small>dimmed by MOSFET (PWM)</small></div>
+        <div class="conn c3 v" id="c3"></div>
+        <div class="node pf-pir"><span class="gicon" id="f_pir_icon" data-tone="good" data-icon="user"></span><b>PIR sensor</b><span id="f_pir">DETECTED</span><small id="f_pir_s">idle 0 s</small></div>
+        <div class="conn c5" id="c5"></div>
+        <div class="node pf-relay"><span class="gicon" id="f_relay_icon" data-tone="good" data-icon="relay"></span><b>Relay</b><span id="f_relay">CLOSED</span><small>GPIO 26</small></div>
+        <div class="conn c4" id="c4"></div>
+        <div class="node pf-fan" id="f_fan_node"><span class="gicon" data-tone="load" data-icon="fan"></span><b>12 V fan</b><span id="f_fan">0 W</span><small id="f_fan_s">running</small></div>
+      </div>
+    </article>
+    <article class="card loadscard" data-reveal>
+      <header class="ch"><h3>Appliances: on / off / brightness</h3><span class="sub">relay <b id="r_state">CLOSED</b> &middot; <b id="r_switches">0</b> switches</span></header>
+      <div id="loadList" class="loads"></div>
+    </article>
+    <article class="card chartcard" id="insights" data-reveal>
+      <header class="ch"><h3>Last 2 minutes</h3><span class="legend"><i style="--c:var(--solar)"></i>Available <i style="--c:var(--load)"></i>Load <i style="--c:var(--ess)"></i>Fan</span></header>
+      <canvas id="chart" aria-label="Power chart"></canvas>
+    </article>
+    <article class="card totals" data-reveal>
+      <header class="ch"><h3>Totals</h3><span class="arrow" data-icon="leaf"></span></header>
+      <dl><div><dt>Energy used</dt><dd id="t_energy">0 mWh</dd></div><div><dt>Energy saved</dt><dd id="t_saved">0 mWh</dd></div>
+      <div><dt>CO2 avoided</dt><dd id="t_co2">0 mg</dd></div><div><dt>Relay switches</dt><dd id="t_switches">0</dd></div></dl>
+    </article>
+    <article class="card aifc" data-reveal>
+      <header class="ch"><h3>AI solar forecast</h3><span class="statechip ok">LINEAR REGRESSION</span></header>
+      <div class="aif-grid">
+        <div>
+          <small class="aif-cap">Next 6 hours (watts, with error band)</small>
+          <div class="aif-bars" id="aifBars" aria-label="Forecast of solar watts for the next 6 hours"></div>
+        </div>
+        <div class="aif-side">
+          <div class="aif-metric"><small>Accuracy on unseen days</small><b id="aiR2">R&sup2; -</b><small id="aiMae"></small></div>
+          <small class="aif-cap">Anomalies on the demo day</small>
+          <div class="alerts" id="aiAnom"></div>
+        </div>
+      </div>
+      <p class="sub" id="aiNote"></p>
+    </article>
+    <article class="card alertcard" data-reveal><header class="ch"><h3>Alerts</h3><span class="arrow" data-icon="alert"></span></header><div id="alerts" class="alerts"></div></article>
+    <article class="card ctlpanel" id="control" data-reveal>
+      <header class="ch"><h3>Control panel</h3><span class="arrow" data-icon="sliders"></span></header>
+      <div class="ctl col"><div class="ctl-label">Available power <b id="budgetVal">4.0 W</b></div>
+        <input type="range" id="budget" min="0" max="6" step="0.1" value="4"><div class="presets" id="presets"></div></div>
+      <div class="ctl col sim-only"><div class="ctl-label">Test faults (simulator only)</div><div class="presets">
+        <button type="button" class="btn warn" data-fault="fan_stall">Fan stalled</button><button type="button" class="btn warn" data-fault="fan_open">Fan unplugged</button>
+        <button type="button" class="btn warn" data-fault="undervolt">Low voltage</button><button type="button" class="btn warn" data-fault="overload">Overload</button>
+        <button type="button" class="btn warn" data-fault="ina_dead">Sensor lost</button><button type="button" class="btn good" id="clearBtn">Clear faults</button></div></div>
+      <div class="ctl sim-only"><div class="ctl-label">Simulate a person (PIR)</div><div class="presets"><button type="button" class="btn" data-person="1">Person arrives</button><button type="button" class="btn" data-person="0">Person leaves</button></div></div>
+      <div class="ctl sim-only"><div class="ctl-label">Hands-free demo</div><button type="button" class="btn" id="demoBtn" aria-pressed="false">Auto demo</button></div>
+    </article>
+    <article class="card logcard" data-reveal><header class="ch"><h3>Event log</h3><span class="arrow" data-icon="clock"></span></header><div id="log" class="log"></div></article>
+  </main>
+  <footer class="foot">SolarMind AI &middot; SDG 7 prototype &middot; <span id="footSrc">simulated data, no hardware needed</span></footer>
+</div>
+<script>
+/*JS*/
+</script>
+<script>
+(function(){var q=document.querySelectorAll('#quotes .q'),i=0;if(q.length<2)return;
+setInterval(function(){q[i].classList.remove('on');i=(i+1)%q.length;q[i].classList.add('on');},4500);})();
+</script>
+</body>
+</html>

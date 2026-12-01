@@ -351,6 +351,26 @@ html { scroll-padding-top: 0; scroll-snap-type: y proximity; }
 .load.off { opacity: .8; } .load.fan.off .lctl, .load[data-led].off .lctl { opacity: 1; }
 .loadscard .loads { justify-content: flex-start; gap: 12px; }
 
+/* ===== AI forecast card ===== */
+.aifc { grid-column: 1 / 13 !important; }
+.aif-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 22px; align-items: end; }
+.aif-cap { display: block; color: var(--dim); font-size: 12px; margin: 0 0 8px; }
+.aif-bars { display: flex; align-items: flex-end; gap: 12px; height: 180px; padding-top: 10px; }
+.aif-bar { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.aif-bar .band { position: relative; width: 100%; max-width: 56px; height: var(--h); border-radius: 12px 12px 6px 6px;
+  background: linear-gradient(180deg, rgba(244,255,58,.95), rgba(61,220,132,.55)); box-shadow: 0 0 22px -6px rgba(244,255,58,.6);
+  transform-origin: bottom; animation: grow .9s cubic-bezier(.2,.8,.2,1) both; }
+.aif-bar .val { font-size: 13px; font-weight: 650; margin-bottom: 6px; }
+.aif-bar .t { font-size: 12px; color: var(--dim); margin-top: 6px; }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.aif-metric { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
+.aif-metric b { font-size: 26px; color: var(--accent); }
+.aif-metric small { color: var(--dim); font-size: 12px; }
+.aifc #aiAnom .alert { font-size: 12.5px; }
+.aifc .sub { margin-top: 12px; }
+@media (max-width: 720px) { .aif-grid { grid-template-columns: 1fr; } .aif-bars { gap: 6px; } }
+@media (prefers-reduced-motion: reduce) { .aif-bar .band { animation: none; } }
+
 </style>
 </head>
 <body>
@@ -485,6 +505,21 @@ html { scroll-padding-top: 0; scroll-snap-type: y proximity; }
       <dl><div><dt>Energy used</dt><dd id="t_energy">0 mWh</dd></div><div><dt>Energy saved</dt><dd id="t_saved">0 mWh</dd></div>
       <div><dt>CO2 avoided</dt><dd id="t_co2">0 mg</dd></div><div><dt>Relay switches</dt><dd id="t_switches">0</dd></div></dl>
     </article>
+    <article class="card aifc" data-reveal>
+      <header class="ch"><h3>AI solar forecast</h3><span class="statechip ok">LINEAR REGRESSION</span></header>
+      <div class="aif-grid">
+        <div>
+          <small class="aif-cap">Next 6 hours (watts, with error band)</small>
+          <div class="aif-bars" id="aifBars" aria-label="Forecast of solar watts for the next 6 hours"></div>
+        </div>
+        <div class="aif-side">
+          <div class="aif-metric"><small>Accuracy on unseen days</small><b id="aiR2">R&sup2; -</b><small id="aiMae"></small></div>
+          <small class="aif-cap">Anomalies on the demo day</small>
+          <div class="alerts" id="aiAnom"></div>
+        </div>
+      </div>
+      <p class="sub" id="aiNote"></p>
+    </article>
     <article class="card alertcard" data-reveal><header class="ch"><h3>Alerts</h3><span class="arrow" data-icon="alert"></span></header><div id="alerts" class="alerts"></div></article>
     <article class="card ctlpanel" id="control" data-reveal>
       <header class="ch"><h3>Control panel</h3><span class="arrow" data-icon="sliders"></span></header>
@@ -502,6 +537,7 @@ html { scroll-padding-top: 0; scroll-snap-type: y proximity; }
   <footer class="foot">SolarMind AI &middot; SDG 7 prototype &middot; <span id="footSrc">simulated data, no hardware needed</span></footer>
 </div>
 <script>
+window.FORECAST = {"generated":"2026-12-01 14:12","model":"linear regression: clear-sky, cloud, temperature, cloud x clear-sky","data":"simulated: 30 days every 15 minutes. Replace with real panel logs.","metrics":{"mae_w":0.031,"r2":0.999,"train_samples":2304,"test_samples":576},"demo_day":"2026-11-30","next_6h":[{"time":"09:00","watts":3.44,"low":3.36,"high":3.53},{"time":"10:00","watts":4.21,"low":4.13,"high":4.3},{"time":"11:00","watts":4.69,"low":4.61,"high":4.78},{"time":"12:00","watts":4.86,"low":4.77,"high":4.94},{"time":"13:00","watts":4.69,"low":4.6,"high":4.77},{"time":"14:00","watts":4.2,"low":4.12,"high":4.29}],"today_hourly":[{"time":"00:00","watts":0.06,"expected":0.03},{"time":"01:00","watts":0.0,"expected":0.03},{"time":"02:00","watts":0.01,"expected":0.04},{"time":"03:00","watts":0.04,"expected":0.03},{"time":"04:00","watts":0.09,"expected":0.02},{"time":"05:00","watts":0.0,"expected":0.02},{"time":"06:00","watts":0.01,"expected":0.01},{"time":"07:00","watts":1.21,"expected":1.26},{"time":"08:00","watts":1.95,"expected":1.88},{"time":"09:00","watts":2.85,"expected":2.83},{"time":"10:00","watts":3.67,"expected":3.75},{"time":"11:00","watts":1.7,"expected":4.85},{"time":"12:00","watts":3.14,"expected":3.18},{"time":"13:00","watts":4.26,"expected":4.25},{"time":"14:00","watts":3.54,"expected":3.5},{"time":"15:00","watts":3.16,"expected":3.28},{"time":"16:00","watts":2.15,"expected":2.06},{"time":"17:00","watts":0.99,"expected":1.02},{"time":"18:00","watts":0.0,"expected":0.0},{"time":"19:00","watts":0.1,"expected":0.01},{"time":"20:00","watts":0.0,"expected":0.01},{"time":"21:00","watts":0.05,"expected":0.02},{"time":"22:00","watts":0.0,"expected":0.02},{"time":"23:00","watts":0.02,"expected":0.02}],"anomalies":[{"time":"11:00","actual":1.7,"expected":4.85,"text":"11:00: output 1.7 W, expected about 4.8 W. Possible shade, dust or a fault."},{"time":"11:15","actual":1.73,"expected":4.96,"text":"11:15: output 1.7 W, expected about 5.0 W. Possible shade, dust or a fault."},{"time":"11:30","actual":1.38,"expected":3.96,"text":"11:30: output 1.4 W, expected about 4.0 W. Possible shade, dust or a fault."},{"time":"11:45","actual":1.57,"expected":4.49,"text":"11:45: output 1.6 W, expected about 4.5 W. Possible shade, dust or a fault."}]};
 /* =====================================================================
    config.js - every number you may want to change lives here.
    Hardware this config describes (your component list):
@@ -1162,6 +1198,30 @@ $('demoBtn').addEventListener('click', function () {
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 }
+
+/* ---- AI forecast card: draws ai_service/forecast_output.json (inlined by build.py) ---- */
+(function () {
+  var F = window.FORECAST, note = document.getElementById('aiNote');
+  if (!F) { if (note) note.textContent = 'Run "python ai_service/forecast.py" and then "python build.py" to show the forecast here.'; return; }
+  var bars = document.getElementById('aifBars'), max = 6;
+  F.next_6h.forEach(function (p) {
+    var col = document.createElement('div'); col.className = 'aif-bar';
+    var band = document.createElement('div'); band.className = 'band';
+    band.style.setProperty('--h', Math.max(4, Math.min(100, p.watts / max * 100)).toFixed(1) + '%');
+    band.title = p.time + ': ' + p.watts.toFixed(2) + ' W (range ' + p.low.toFixed(2) + ' to ' + p.high.toFixed(2) + ' W)';
+    var v = document.createElement('span'); v.className = 'val'; v.textContent = p.watts.toFixed(1) + ' W';
+    var t = document.createElement('span'); t.className = 't'; t.textContent = p.time;
+    col.append(v, band, t); bars.appendChild(col);
+  });
+  document.getElementById('aiR2').textContent = 'R\u00b2 ' + F.metrics.r2.toFixed(3);
+  document.getElementById('aiMae').textContent = 'average error ' + F.metrics.mae_w.toFixed(2) + ' W on ' + F.metrics.test_samples + ' samples';
+  var box = document.getElementById('aiAnom');
+  if (!F.anomalies.length) { box.textContent = 'None found.'; }
+  F.anomalies.forEach(function (a) {
+    var d = document.createElement('div'); d.className = 'alert crit'; d.textContent = a.text; box.appendChild(d);
+  });
+  if (note) note.textContent = F.model + '. ' + F.data + ' Generated ' + F.generated + '.';
+})();
 
 </script>
 <script>

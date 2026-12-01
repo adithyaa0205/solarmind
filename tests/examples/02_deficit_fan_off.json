@@ -1,0 +1,62 @@
+{
+  "ts": 1790000000,
+  "mode": "AUTO",
+  "scenario": "DEFICIT",
+  "sensor_ok": true,
+  "bus_v": 11.97,
+  "bus_i": 0.185,
+  "bus_p": 2.21,
+  "budget_w": 3,
+  "budget_src": "DASHBOARD",
+  "relay_on": false,
+  "loads": [
+    {
+      "id": "led_crit",
+      "name": "LED module 1",
+      "role": "critical",
+      "on": true,
+      "level": 100,
+      "rated_w": 1.2,
+      "measured_w": 1.1,
+      "reason": "",
+      "health": "OK"
+    },
+    {
+      "id": "led_ess",
+      "name": "LED module 2",
+      "role": "essential",
+      "on": true,
+      "level": 100,
+      "rated_w": 1.2,
+      "measured_w": 1.1,
+      "reason": "",
+      "health": "OK"
+    },
+    {
+      "id": "fan",
+      "name": "12 V DC fan",
+      "role": "non-essential",
+      "on": false,
+      "rated_w": 1.2,
+      "measured_w": 0,
+      "reason": "Off: not enough energy",
+      "health": "OK"
+    }
+  ],
+  "wh_total": 0.01809,
+  "wh_saved": 0.00533,
+  "relay_switches": 1,
+  "co2_g": 0.00427,
+  "alerts": [
+    {
+      "level": "info",
+      "text": "Energy is short: the non-essential fan is off to protect the LED modules"
+    }
+  ],
+  "decision": "Fan OFF: available 3.0 W is less than the 3.5 W needed for LED modules + fan, so the non-essential fan is switched off and the LED modules stay on.",
+  "presence": {
+    "detected": true,
+    "idle_s": 0,
+    "hold_s": 20
+  }
+}

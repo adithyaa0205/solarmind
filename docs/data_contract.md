@@ -1,6 +1,6 @@
 # Data contract v2 (telemetry from ESP32 #2 to the dashboard)
 
-One JSON message every 2 seconds, topic `solarmind/<id>/telemetry`. The simulator (`dashboard/js/source-fake.js`)
+One JSON message every 2 seconds, topic `solarmind/<id>/telemetry`. The simulator (`src/js/source-fake.js`)
 sends exactly this, so the real firmware must too. Keys not listed here are ignored.
 
 ```json
@@ -25,7 +25,7 @@ sends exactly this, so the real firmware must too. Keys not listed here are igno
 | Field | Meaning |
 |---|---|
 | `bus_v`, `bus_i`, `bus_p` | INA219 volts, amps, watts on the shared 12 V line (total of LEDs + fan) |
-| `scenario` | `SURPLUS`, `BALANCED`, `DEFICIT`, `CRITICAL` (see engine.js `classify`) |
+| `scenario` | `SURPLUS`, `BALANCED`, `DEFICIT`, `CRITICAL` (see src/js/engine.js `classify`) |
 | `budget_w` | power the energy source can give now. `budget_src`: `DASHBOARD` today, `ESP_NOW` later |
 | `relay_on` | true = relay closed = fan powered |
 | `loads[].role` | `critical`, `essential` (both wired direct, never switched) or `non-essential` (behind the relay) |

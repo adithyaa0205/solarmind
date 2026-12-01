@@ -2,13 +2,11 @@
    Strategy: serve from cache immediately, refresh the cache in the background
    (stale-while-revalidate), so a new deploy shows up on the next reload.
    MQTT over WebSockets is not a fetch request, so it is never touched here.
-   If you add a file, list it in ASSETS and bump CACHE (v2 -> v3). */
-const CACHE = 'solarmind-v10';
+   The site is ONE file (index.html, built by build.py). If you add a file, list it in ASSETS and bump CACHE. */
+const CACHE = 'solarmind-v11';
 const ASSETS = [
-  './', './index.html', './css/styles.css',
-  './js/config.js', './js/icons.js', './js/engine.js', './js/source-fake.js',
-  './js/render.js', './js/fx.js', './js/main.js',
-  './manifest.webmanifest', './icon.svg',
+  './', './index.html',
+  './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png',
 ];
 
 self.addEventListener('install', e => {

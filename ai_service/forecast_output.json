@@ -1,0 +1,198 @@
+{
+ "generated": "2026-12-01 14:12",
+ "model": "linear regression: clear-sky, cloud, temperature, cloud x clear-sky",
+ "data": "simulated: 30 days every 15 minutes. Replace with real panel logs.",
+ "metrics": {
+  "mae_w": 0.031,
+  "r2": 0.999,
+  "train_samples": 2304,
+  "test_samples": 576
+ },
+ "demo_day": "2026-11-30",
+ "next_6h": [
+  {
+   "time": "09:00",
+   "watts": 3.44,
+   "low": 3.36,
+   "high": 3.53
+  },
+  {
+   "time": "10:00",
+   "watts": 4.21,
+   "low": 4.13,
+   "high": 4.3
+  },
+  {
+   "time": "11:00",
+   "watts": 4.69,
+   "low": 4.61,
+   "high": 4.78
+  },
+  {
+   "time": "12:00",
+   "watts": 4.86,
+   "low": 4.77,
+   "high": 4.94
+  },
+  {
+   "time": "13:00",
+   "watts": 4.69,
+   "low": 4.6,
+   "high": 4.77
+  },
+  {
+   "time": "14:00",
+   "watts": 4.2,
+   "low": 4.12,
+   "high": 4.29
+  }
+ ],
+ "today_hourly": [
+  {
+   "time": "00:00",
+   "watts": 0.06,
+   "expected": 0.03
+  },
+  {
+   "time": "01:00",
+   "watts": 0.0,
+   "expected": 0.03
+  },
+  {
+   "time": "02:00",
+   "watts": 0.01,
+   "expected": 0.04
+  },
+  {
+   "time": "03:00",
+   "watts": 0.04,
+   "expected": 0.03
+  },
+  {
+   "time": "04:00",
+   "watts": 0.09,
+   "expected": 0.02
+  },
+  {
+   "time": "05:00",
+   "watts": 0.0,
+   "expected": 0.02
+  },
+  {
+   "time": "06:00",
+   "watts": 0.01,
+   "expected": 0.01
+  },
+  {
+   "time": "07:00",
+   "watts": 1.21,
+   "expected": 1.26
+  },
+  {
+   "time": "08:00",
+   "watts": 1.95,
+   "expected": 1.88
+  },
+  {
+   "time": "09:00",
+   "watts": 2.85,
+   "expected": 2.83
+  },
+  {
+   "time": "10:00",
+   "watts": 3.67,
+   "expected": 3.75
+  },
+  {
+   "time": "11:00",
+   "watts": 1.7,
+   "expected": 4.85
+  },
+  {
+   "time": "12:00",
+   "watts": 3.14,
+   "expected": 3.18
+  },
+  {
+   "time": "13:00",
+   "watts": 4.26,
+   "expected": 4.25
+  },
+  {
+   "time": "14:00",
+   "watts": 3.54,
+   "expected": 3.5
+  },
+  {
+   "time": "15:00",
+   "watts": 3.16,
+   "expected": 3.28
+  },
+  {
+   "time": "16:00",
+   "watts": 2.15,
+   "expected": 2.06
+  },
+  {
+   "time": "17:00",
+   "watts": 0.99,
+   "expected": 1.02
+  },
+  {
+   "time": "18:00",
+   "watts": 0.0,
+   "expected": 0.0
+  },
+  {
+   "time": "19:00",
+   "watts": 0.1,
+   "expected": 0.01
+  },
+  {
+   "time": "20:00",
+   "watts": 0.0,
+   "expected": 0.01
+  },
+  {
+   "time": "21:00",
+   "watts": 0.05,
+   "expected": 0.02
+  },
+  {
+   "time": "22:00",
+   "watts": 0.0,
+   "expected": 0.02
+  },
+  {
+   "time": "23:00",
+   "watts": 0.02,
+   "expected": 0.02
+  }
+ ],
+ "anomalies": [
+  {
+   "time": "11:00",
+   "actual": 1.7,
+   "expected": 4.85,
+   "text": "11:00: output 1.7 W, expected about 4.8 W. Possible shade, dust or a fault."
+  },
+  {
+   "time": "11:15",
+   "actual": 1.73,
+   "expected": 4.96,
+   "text": "11:15: output 1.7 W, expected about 5.0 W. Possible shade, dust or a fault."
+  },
+  {
+   "time": "11:30",
+   "actual": 1.38,
+   "expected": 3.96,
+   "text": "11:30: output 1.4 W, expected about 4.0 W. Possible shade, dust or a fault."
+  },
+  {
+   "time": "11:45",
+   "actual": 1.57,
+   "expected": 4.49,
+   "text": "11:45: output 1.6 W, expected about 4.5 W. Possible shade, dust or a fault."
+  }
+ ]
+}

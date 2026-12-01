@@ -1,0 +1,57 @@
+{
+  "ts": 1790000000,
+  "mode": "AUTO",
+  "scenario": "SURPLUS",
+  "sensor_ok": true,
+  "bus_v": 11.97,
+  "bus_i": 0.15,
+  "bus_p": 1.79,
+  "budget_w": 4,
+  "budget_src": "DASHBOARD",
+  "relay_on": true,
+  "loads": [
+    {
+      "id": "led_crit",
+      "name": "LED module 1",
+      "role": "critical",
+      "on": false,
+      "level": 100,
+      "rated_w": 1.2,
+      "measured_w": 0,
+      "reason": "Off: set by operator",
+      "health": "OK"
+    },
+    {
+      "id": "led_ess",
+      "name": "LED module 2",
+      "role": "essential",
+      "on": true,
+      "level": 50,
+      "rated_w": 1.2,
+      "measured_w": 0.6,
+      "reason": "",
+      "health": "OK"
+    },
+    {
+      "id": "fan",
+      "name": "12 V DC fan",
+      "role": "non-essential",
+      "on": true,
+      "rated_w": 1.2,
+      "measured_w": 1.19,
+      "reason": "",
+      "health": "OK"
+    }
+  ],
+  "wh_total": 0.01348,
+  "wh_saved": 0,
+  "relay_switches": 0,
+  "co2_g": 0,
+  "alerts": [],
+  "decision": "Fan ON: available 4.0 W covers the two LED modules (0.6 W) plus the fan (1.2 W).",
+  "presence": {
+    "detected": true,
+    "idle_s": 0,
+    "hold_s": 20
+  }
+}

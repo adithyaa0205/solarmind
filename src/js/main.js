@@ -67,3 +67,27 @@ $('demoBtn').addEventListener('click', function () {
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
 }
+
+/* ---- AI forecast card: draws ai_service/forecast_output.json (inlined by build.py) ---- */
+(function () {
+  var F = window.FORECAST, note = document.getElementById('aiNote');
+  if (!F) { if (note) note.textContent = 'Run "python ai_service/forecast.py" and then "python build.py" to show the forecast here.'; return; }
+  var bars = document.getElementById('aifBars'), max = 6;
+  F.next_6h.forEach(function (p) {
+    var col = document.createElement('div'); col.className = 'aif-bar';
+    var band = document.createElement('div'); band.className = 'band';
+    band.style.setProperty('--h', Math.max(4, Math.min(100, p.watts / max * 100)).toFixed(1) + '%');
+    band.title = p.time + ': ' + p.watts.toFixed(2) + ' W (range ' + p.low.toFixed(2) + ' to ' + p.high.toFixed(2) + ' W)';
+    var v = document.createElement('span'); v.className = 'val'; v.textContent = p.watts.toFixed(1) + ' W';
+    var t = document.createElement('span'); t.className = 't'; t.textContent = p.time;
+    col.append(v, band, t); bars.appendChild(col);
+  });
+  document.getElementById('aiR2').textContent = 'R\u00b2 ' + F.metrics.r2.toFixed(3);
+  document.getElementById('aiMae').textContent = 'average error ' + F.metrics.mae_w.toFixed(2) + ' W on ' + F.metrics.test_samples + ' samples';
+  var box = document.getElementById('aiAnom');
+  if (!F.anomalies.length) { box.textContent = 'None found.'; }
+  F.anomalies.forEach(function (a) {
+    var d = document.createElement('div'); d.className = 'alert crit'; d.textContent = a.text; box.appendChild(d);
+  });
+  if (note) note.textContent = F.model + '. ' + F.data + ' Generated ' + F.generated + '.';
+})();

@@ -39,10 +39,10 @@ The relay is used for the fan, so each LED module gets its own MOSFET. The same 
 ## Check before powering on
 1. Relay module: coil voltage (3.3 V or 5 V) and whether it is active-LOW or active-HIGH. Firmware must match.
 2. Adapter polarity and rating (amps) must be above the total load. All LED + fan is only about 0.3 A.
-3. Measure each LED module's real watts, then update `LOADS` in `dashboard/js/config.js`.
+3. Measure each LED module's real watts, then update `LOADS` in `src/js/config.js`.
 
 ## LED modules (the 20-module pack)
 - Each module is 3 SMD 5730 chips with its own two wires, built for 12 V. Connect each between +12 V and GND; never in series.
-- Start with 1 module per tier (critical, essential). Measure each with the INA219 and write the real watts in `LOADS` (`js/config.js`). Need it brighter? Add a second module in parallel and double `rated_w`.
+- Start with 1 module per tier (critical, essential). Measure each with the INA219 and write the real watts in `LOADS` (`src/js/config.js`). Need it brighter? Add a second module in parallel and double `rated_w`.
 - Whole pack at full brightness could reach about 1 to 2 A, so only wire what you need. The 3rd spare module can sit beside the fan behind the relay if you want a brighter non-essential load (then add its watts to the fan's `rated_w`).
 - Mark polarity with a marker pen before soldering. Reverse polarity just means it will not light.
