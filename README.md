@@ -1,10 +1,16 @@
-# SolarMind AI
+# SOLARMIND
 
-A smart energy manager for a small solar system (SDG 7: Affordable and Clean Energy).
+**Team:** RAASPBERRY
+
+SolarMind AI: a smart energy manager for a small solar system (SDG 7: Affordable and Clean Energy).
 
 It reads the power on a 12 V line, decides which loads may run, switches a fan through a relay, and dims or switches two LED modules from the dashboard. A motion sensor keeps the fan off when nobody is near. An AI module forecasts the next hours of solar power and flags unusual drops.
 
 **Live demo:** add your Vercel link here after deployment.
+
+## About this prototype
+
+This is a software-only prototype. The solar panel is a separate hardware build. The loads and the solar power are simulated, using typical values for a small panel (6 W peak), and the AI forecast is trained on simulated history.
 
 ## What is in this repository
 
